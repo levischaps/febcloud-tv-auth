@@ -6,30 +6,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Returning to FebCloud TV</title>
+
 <style>
 body {
   margin: 0;
   background: #080d18;
   color: white;
-  font: 22px Arial;
+  font: 22px Arial, sans-serif;
   display: grid;
   place-items: center;
   min-height: 100vh;
   text-align: center;
 }
-main { padding: 32px; }
-h1 { color: #69d7ad; }
+
+main {
+  padding: 32px;
+}
+
+h1 {
+  color: #69d7ad;
+}
 </style>
 </head>
+
 <body>
 <main>
 <h1>FebCloud TV</h1>
 <p id="msg">Checking FEB sign-in response…</p>
 </main>
+
 <script>
 (function() {
-  var params = new URLSearchParams(location.search);
-  var token = params.get('auto_token');
+  var params = new URLSearchParams(window.location.search);
+
+  // Accept either token name returned by FEB.
+  var token =
+    params.get('auth_token') ||
+    params.get('auto_token');
+
   var msg = document.getElementById('msg');
 
   if (!token) {
@@ -37,16 +51,20 @@ h1 { color: #69d7ad; }
     return;
   }
 
+  // Remove the token from the visible browser address.
   history.replaceState(null, '', location.pathname);
+
   msg.textContent = 'Sign-in received. Returning to your TV…';
 
-  var target = 'febcloudtv://auth?auto_token=' +
+  // Send the token back to the FebCloud TV app.
+  var target = 'febcloudtv://auth?auth_token=' +
     encodeURIComponent(token);
 
   setTimeout(function() {
-    location.href = target;
+    window.location.href = target;
   }, 250);
 })();
 </script>
+
 </body>
 </html>
