@@ -4,32 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FebCloud TV Login</title>
+<meta name="referrer" content="no-referrer">
+<title>Returning to FebCloud TV</title>
 <style>
 body {
-  background: #090c13;
+  margin: 0;
+  background: #080d18;
   color: white;
-  font-family: Arial, sans-serif;
+  font: 22px Arial;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
   text-align: center;
-  padding: 80px 20px;
 }
-h1 { color: #5bd19d; }
+main { padding: 32px; }
+h1 { color: #69d7ad; }
 </style>
 </head>
 <body>
+<main>
 <h1>FebCloud TV</h1>
-<p>Checking FEB sign-in response…</p>
+<p id="msg">Checking FEB sign-in response…</p>
+</main>
 <script>
-const params = new URLSearchParams(location.search);
-const token = params.get("auto_token");
+(function() {
+  var params = new URLSearchParams(location.search);
+  var token = params.get('auto_token');
+  var msg = document.getElementById('msg');
 
-if (token) {
-  document.querySelector("p").textContent =
-    "Authentication received. Returning to your TV…";
+  if (!token) {
+    msg.textContent = 'No authentication token received.';
+    return;
+  }
 
-  // Token handoff to the Tizen application
-  // will be handled by the app's callback integration.
-}
+  history.replaceState(null, '', location.pathname);
+  msg.textContent = 'Sign-in received. Returning to your TV…';
+
+  var target = 'febcloudtv://auth?auto_token=' +
+    encodeURIComponent(token);
+
+  setTimeout(function() {
+    location.href = target;
+  }, 250);
+})();
 </script>
 </body>
 </html>
