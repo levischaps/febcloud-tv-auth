@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>FebCloud TV Authentication</title>
+  <style>
+    body {
+      background: #101522;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    main { padding: 30px; }
+    h1 { color: #55aaff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FebCloud TV</h1>
+    <p id="status">Completing authentication...</p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const token = params.get("auto_token");
+
+    document.getElementById("status").textContent =
+      token
+        ? "Authentication received. Returning to FebCloud TV..."
+        : "Waiting for authentication.";
+
+    // Do not store or publish the authentication token here.
+    // The Tizen application must capture the redirect URL
+    // and securely handle the token itself.
+  </script>
+</body>
+</html>
