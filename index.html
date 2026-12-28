@@ -5,17 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Returning to FebCloud TV</title>
+<title>FebCloud TV Authentication</title>
 
 <style>
 body {
   margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
   background: #080d18;
   color: white;
   font: 22px Arial, sans-serif;
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
   text-align: center;
 }
 
@@ -31,15 +31,14 @@ h1 {
 
 <body>
 <main>
-<h1>FebCloud TV</h1>
-<p id="msg">Checking FEB sign-in response…</p>
+  <h1>FebCloud TV</h1>
+  <p id="msg">Checking FEB sign-in response…</p>
 </main>
 
 <script>
-(function() {
+(function () {
   var params = new URLSearchParams(window.location.search);
 
-  // Accept either token name returned by FEB.
   var token =
     params.get('auth_token') ||
     params.get('auto_token');
@@ -51,18 +50,20 @@ h1 {
     return;
   }
 
-  // Remove the token from the visible browser address.
-  history.replaceState(null, '', location.pathname);
+  // Save the token for the FebCloud TV app.
+  try {
+    localStorage.setItem('febcloud_auth_token', token);
+    localStorage.setItem('febcloud_auth_time', Date.now().toString());
 
-  msg.textContent = 'Sign-in received. Returning to your TV…';
+    // Remove the token from the visible URL.
+    history.replaceState(null, '', window.location.pathname);
 
-  // Send the token back to the FebCloud TV app.
-  var target = 'febcloudtv://auth?auth_token=' +
-    encodeURIComponent(token);
-
-  setTimeout(function() {
-    window.location.href = target;
-  }, 250);
+    msg.textContent =
+      'Sign-in received! You can return to FebCloud TV.';
+  } catch (error) {
+    msg.textContent =
+      'Unable to save sign-in. Please try again.';
+  }
 })();
 </script>
 
